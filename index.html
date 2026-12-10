@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matthew Sharp &ndash; AI governance and economics</title>
+<meta name="description" content="I'm an economist working on frontier AI governance – how its gains and power are distributed, how its adoption is measured, and the safety standards that frontier developers should meet.">
+<meta property="og:title" content="Matthew Sharp – AI governance and economics">
+<meta property="og:description" content="I'm an economist working on frontier AI governance – how its gains and power are distributed, how its adoption is measured, and the safety standards that frontier developers should meet.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://matthewjsharp.github.io/">
+<meta property="og:image" content="https://matthewjsharp.github.io/matthew-sharp.jpg">
+<link rel="canonical" href="https://matthewjsharp.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%238a1c2b'/%3E%3Ctext x='32' y='43' font-family='Helvetica,Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23fff'%3EMS%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* ------------------------------------------------------------------
+   Design plan
+   Layout: one page, left-aligned. A short biography beside the portrait,
+   then sections with their heading in a left margin column (stacked on phones).
+   Colour: white paper, green-black ink, one oxblood accent taken from the portrait.
+   Type: Schibsted Grotesk for headings and navigation, Literata for reading text.
+   ------------------------------------------------------------------ */
+@font-face { font-family: "Schibsted Grotesk"; src: url("fonts/schibsted-grotesk.woff2") format("woff2"); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("fonts/literata.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Literata"; src: url("fonts/literata-italic.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
+
+:root {
+  --paper: #ffffff;
+  --wash: #f1f3ee;
+  --ink: #17211c;
+  --muted: #56615a;
+  --accent: #8a1c2b;
+  --accent-wash: #f6e8ea;
+  --rule: #d8dcd4;
+  --display: "Schibsted Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --body: "Literata", Georgia, "Times New Roman", serif;
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  --margin-col: 12.5rem;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #131815; --wash: #1b221e; --ink: #e9ede7; --muted: #a3ada5;
+    --accent: #f0a3ab; --accent-wash: #3a2327; --rule: #2f3833;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #131815; --wash: #1b221e; --ink: #e9ede7; --muted: #a3ada5;
+  --accent: #f0a3ab; --accent-wash: #3a2327; --rule: #2f3833;
+  color-scheme: dark;
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 4.5rem; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.62;
+  overflow-wrap: break-word;
+}
+img { max-width: 100%; display: block; }
+p, ul, ol, h1, h2, h3, h4, figure { margin: 0; }
+ul { padding: 0; list-style: none; }
+strong { font-weight: 650; }
+a { color: var(--accent); text-decoration-thickness: 0.06em; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 0.12em; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.wrap { max-width: 70rem; margin-inline: auto; padding-inline: var(--gutter); }
+.skip { position: absolute; left: -999rem; top: 0; background: var(--ink); color: var(--paper); padding: 0.6rem 1rem; font-family: var(--display); z-index: 10; }
+.skip:focus { left: 0; }
+
+/* ---------- Top bar ---------- */
+.top { background: var(--paper); border-bottom: 1px solid var(--rule); }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 2rem; padding-block: 0.85rem; }
+.site-name { font-family: var(--display); font-weight: 750; font-size: 1.0625rem; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+.site-name span { font-weight: 450; color: var(--muted); margin-left: 0.6rem; }
+.top nav ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin-left: -0.1rem; }
+.top nav a { display: inline-block; padding-block: 0.45rem; font-family: var(--display); font-size: 0.95rem; font-weight: 550; color: var(--ink); text-decoration: none; }
+.top nav a:hover { color: var(--accent); text-decoration: underline; text-decoration-thickness: 0.1em; }
+@media (min-width: 52rem) { .top { position: sticky; top: 0; z-index: 5; } }
+@media (max-width: 30rem) { .site-name span { display: block; margin-left: 0; font-size: 0.95rem; } }
+
+/* ---------- Opening ---------- */
+.opening { padding-block: clamp(2rem, 6vw, 4.5rem) clamp(2.5rem, 6vw, 4.5rem); }
+.opening .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); gap: clamp(1.5rem, 6vw, 5rem); align-items: center; }
+.statement {
+  font-family: var(--body);
+  font-weight: 450;
+  font-size: clamp(1.2rem, 1.08rem + 0.6vw, 1.4rem);
+  line-height: 1.45;
+  max-width: 36rem;
+}
+.bio { display: grid; gap: 0.9rem; margin-top: 1.25rem; max-width: 36rem; }
+.contact { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: clamp(1.5rem, 3vw, 2.25rem); }
+.button {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 2.75rem; padding: 0.5rem 1.15rem;
+  font-family: var(--display); font-size: 0.95rem; font-weight: 620;
+  color: var(--ink); text-decoration: none;
+  border: 1.5px solid var(--ink); border-radius: 4px;
+  transition: background-color 0.15s, color 0.15s;
+}
+.button:hover { background: var(--ink); color: var(--paper); }
+.button.primary { background: var(--ink); color: var(--paper); }
+.button.primary:hover { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.portrait { position: relative; aspect-ratio: 4 / 5; background: var(--wash); border-radius: 4px; overflow: hidden; }
+.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 54% 30%; }
+.portrait .initials { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; font-family: var(--display); font-weight: 750; font-size: 4rem; letter-spacing: -0.03em; color: var(--muted); }
+.portrait.no-photo img { display: none; }
+.portrait.no-photo .initials { display: flex; }
+@media (max-width: 44rem) {
+  .opening .wrap { grid-template-columns: minmax(0, 1fr); }
+  .portrait { order: -1; width: min(12rem, 52%); }
+  .portrait .initials { font-size: 2.5rem; }
+}
+
+/* ---------- Sections ---------- */
+.section { border-top: 1px solid var(--rule); padding-block: clamp(2rem, 5vw, 3.25rem); }
+.section > .wrap { display: grid; grid-template-columns: var(--margin-col) minmax(0, 1fr); gap: 1.25rem clamp(1.5rem, 4vw, 3rem); align-items: start; }
+.section-head { display: grid; gap: 0.9rem; justify-items: start; }
+.section-head h2 { font-family: var(--display); font-weight: 720; font-size: 1.2rem; line-height: 1.2; letter-spacing: -0.012em; text-wrap: balance; }
+.section-head .button { min-height: 2.4rem; padding: 0.35rem 0.9rem; font-size: 0.9rem; }
+@media (min-width: 52rem) { .section-head { position: sticky; top: 4.75rem; } }
+@media (max-width: 52rem) {
+  .section > .wrap { grid-template-columns: minmax(0, 1fr); }
+  .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; }
+  .section-head h2 { font-size: 1.4rem; }
+}
+.tag {
+  display: inline-block; vertical-align: 0.12em; margin-left: 0.35rem;
+  padding: 0.14rem 0.55rem; border-radius: 999px;
+  background: var(--accent-wash); color: var(--accent);
+  font-family: var(--display); font-size: 0.74rem; font-weight: 680; line-height: 1.3; letter-spacing: 0.005em; white-space: nowrap;
+}
+.item-title { font-family: var(--display); font-weight: 680; font-size: 1.09rem; line-height: 1.28; letter-spacing: -0.008em; text-wrap: balance; }
+.item-title a { color: var(--ink); text-decoration-color: var(--accent); text-decoration-thickness: 0.09em; }
+.item-title a:hover { color: var(--accent); }
+.with { color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+
+/* Current work */
+.work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.1rem clamp(1.5rem, 4vw, 3rem); }
+.work li { display: grid; gap: 0.4rem; align-content: start; }
+.work .feature { grid-column: 1 / -1; gap: 0.55rem; padding: clamp(1.1rem, 3vw, 1.6rem); background: var(--wash); border-left: 3px solid var(--accent); border-radius: 0 4px 4px 0; }
+.work .feature .item-title { font-size: 1.3rem; }
+.work .feature p { max-width: 40rem; }
+.feature-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.5rem; }
+.feature-links .button { min-height: 2.5rem; padding: 0.4rem 1rem; font-size: 0.92rem; }
+@media (max-width: 40rem) { .work { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; } }
+
+/* Research */
+.pub-groups { display: grid; gap: 2.4rem; max-width: 44rem; }
+.pub-group { display: grid; gap: 1.1rem; }
+.group-title { font-family: var(--display); font-weight: 620; font-size: 0.95rem; color: var(--muted); }
+.group-title.new { color: var(--accent); }
+.pubs { display: grid; gap: 1.35rem; }
+.pubs li { display: grid; gap: 0.18rem; }
+.venue { font-size: 0.98rem; }
+.alt { font-size: 0.95rem; }
+
+/* Experience and education */
+.roles { display: grid; gap: 1.75rem; max-width: 44rem; }
+.role-group { display: grid; gap: 0.6rem; }
+.plain-list { display: grid; gap: 0.65rem; max-width: 44rem; }
+.note { margin-top: 1.1rem; max-width: 44rem; color: var(--muted); font-size: 0.98rem; }
+
+/* Press */
+.press { display: grid; gap: 1rem; max-width: 44rem; }
+.press li { display: grid; gap: 0.1rem; }
+.outlet { color: var(--muted); font-size: 0.95rem; }
+
+/* ---------- Foot ---------- */
+.foot { background: var(--wash); border-top: 1px solid var(--rule); padding-block: 2.25rem 2.75rem; }
+.foot .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.75rem 2rem; }
+.foot-name { font-family: var(--display); font-weight: 750; letter-spacing: -0.01em; }
+.foot ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; font-family: var(--display); font-size: 0.95rem; font-weight: 520; }
+.foot a { display: inline-block; padding-block: 0.4rem; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="site-name" href="#top">Matthew Sharp<span>AI governance and economics</span></a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#work">Current work</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#press">Press</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= Opening ================= -->
+<section class="opening" id="top">
+  <div class="wrap">
+    <div>
+      <h1 class="statement">I'm an economist working on frontier AI governance &ndash; how its gains and power are distributed, how its adoption is measured, and the safety standards that frontier developers should meet.</h1>
+      <div class="bio">
+        <p>I'm currently Senior Postdoctoral Researcher, AI and Risk / Economics Lead at the <strong>Oxford Martin School's AI Governance Initiative</strong>.</p>
+        <p>I'm also a Senior Economics Advisor at the <strong>Windfall Trust</strong> &ndash; a non-profit focused on economic preparedness for AGI. I'm based in London.</p>
+        <p>I have a decade of experience advising governments, technology firms, and multilateral organisations across Europe, the Middle East, Africa, and Asia, with <strong>McKinsey &amp; Company</strong>, <strong>the World Bank</strong> and, most recently, <strong>Access Partnership</strong>, where I was Associate Director and Technical AI Lead.</p>
+      </div>
+      <div class="contact">
+        <a class="button primary" href="mailto:matthew.sharp@oxfordmartin.ox.ac.uk">Email</a>
+        <a class="button" href="https://twitter.com/mattjsharp">X</a>
+        <a class="button" href="https://www.linkedin.com/in/matthew-sharp-27505527/">LinkedIn</a>
+      </div>
+    </div>
+    <figure class="portrait">
+      <img src="matthew-sharp.jpg" alt="Portrait of Matthew Sharp" width="1200" height="800" onerror="this.parentNode.classList.add('no-photo')">
+      <span class="initials" aria-hidden="true">MS</span>
+    </figure>
+  </div>
+</section>
+
+<!-- ================= Current work ================= -->
+<section class="section" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Selected things I'm working on</h2>
+    </div>
+    <ul class="work">
+      <li class="feature">
+        <h3 class="item-title"><a href="https://arxiv.org/pdf/2612.15240">Unlocking AI usage data for labour market research</a> <span class="tag">New pre-print</span></h3>
+        <p class="with">Lead author, with co-authors at the University of Oxford, the Stanford Digital Economy Lab, and the Centre for the Governance of AI.</p>
+        <p>How aggregated usage data from frontier labs can track adoption at task and population scale, and how access governance should be designed across developers, governments, and statistical agencies.</p>
+        <p class="feature-links"><a class="button primary" href="https://arxiv.org/pdf/2612.15240">Read the paper</a> <a class="button" href="https://ai-usage-data.github.io/">Companion website</a></p>
+      </li>
+      <li>
+        <h3 class="item-title"><a href="https://www.nature.com/articles/s42256-026-01318-5">Agentic inequality</a></h3>
+        <p class="with">With Omer Bilgin, Oxford, Iason Gabriel, DeepMind, and Lewis Hammond, Cooperative AI Foundation.</p>
+        <p>How agentic AI systems risk concentrating economic and political power, and the governance responses available. Published in <i>Nature Machine Intelligence</i>. (<a href="https://drive.google.com/file/d/1Xx76VxN9KQ-eVjpRTmdFESp-1S8_vyr7/view">Accepted version</a>, ungated)</p>
+      </li>
+      <li>
+        <h3 class="item-title">Safety standards for frontier AI developers</h3>
+        <p>At Oxford AIGI, I'm working on what a reasonable safety floor for frontier AI developers looks like, in areas where current rules leave the detail open. The aim is to give governments and standards bodies something concrete to build on.</p>
+      </li>
+      <li>
+        <h3 class="item-title"><a href="https://scenarios-2030.windfalltrust.org/">AI Economic Scenarios for 2030</a></h3>
+        <p class="with">With Rhea Subramanya, Yolanda Lannquist and Deric Cheng, for the Windfall Trust and the Partnership on AI.</p>
+        <p>Three scenarios for how AI could reshape the economy by 2030. Each assumes AI capabilities keep improving at roughly their recent pace, and they differ in how fast AI is adopted and how concentrated the market for AI models becomes. Published November 2026.</p>
+      </li>
+      <li>
+        <h3 class="item-title">Frontier AI governance in emerging economies</h3>
+        <p>How developing countries should approach the governance of frontier AI, given different state capacities and exposures to its economic effects. Recently <a href="https://www.linkedin.com/posts/matthew-sharp-27505527_great-to-present-last-week-in-geneva-at-a-ugcPost-7449421391503904769-l-Eg">presented</a> at the ITU's TDAG meeting in Geneva.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= Research ================= -->
+<section class="section" id="research">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Research</h2>
+      <a class="button" href="https://scholar.google.com/citations?user=NMXMgNUAAAAJ">Google Scholar</a>
+    </div>
+    <div class="pub-groups">
+
+      <div class="pub-group">
+        <h3 class="group-title new">New pre-print</h3>
+        <ul class="pubs">
+          <li>
+            <h4 class="item-title"><a href="https://arxiv.org/pdf/2612.15240">Unlocking AI usage data for labour market research: Design choices and tradeoffs</a></h4>
+            <p class="with">with Ole Teutloff (Oxford), Rishi Bommasani (Stanford Digital Economy Lab), Bharat Chandar (Stanford Digital Economy Lab), and Mateo Petel (Stanford)</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="pub-group">
+        <h3 class="group-title">Academic publications</h3>
+        <ul class="pubs">
+          <li>
+            <h4 class="item-title"><a href="https://www.nature.com/articles/s42256-026-01318-5">Agentic inequality</a></h4>
+            <p class="venue"><i>Nature Machine Intelligence</i>, 2026</p>
+            <p class="with">with Omer Bilgin (Oxford), Iason Gabriel (DeepMind) and Lewis Hammond (Cooperative AI Foundation and Oxford)</p>
+            <p class="alt"><a href="https://drive.google.com/file/d/1Xx76VxN9KQ-eVjpRTmdFESp-1S8_vyr7/view">Latest version</a></p>
+          </li>
+          <li>
+            <h4 class="item-title"><a href="https://academic.oup.com/wbro/advance-article/doi/10.1093/wbro/lkad007/7320463">Revisiting the measurement of digital inclusion</a></h4>
+            <p class="venue"><i>World Bank Research Observer</i>, 2024</p>
+            <p class="alt"><a href="https://www.bsg.ox.ac.uk/sites/default/files/2022-04/Revisiting%20digital%20inclusion-%20A%20survey%20of%20theory%2C%20measurement%20and%20recent%20research.pdf">Oxford Blavatnik School Working Paper version</a> (extended version)</p>
+          </li>
+          <li>
+            <h4 class="item-title"><a href="https://www.sciencedirect.com/science/article/abs/pii/S0166046220303094">The labour market impacts of female internal migration: Evidence from the end of Apartheid</a></h4>
+            <p class="venue"><i>Regional Science and Urban Economics</i>, 2021</p>
+            <p class="alt"><a href="https://drive.google.com/file/d/1bO1qnY7c5OXR8f6u5PZgRN9L9WsRegWC/view">Accepted version</a> (ungated); <a href="https://ora.ox.ac.uk/objects/uuid:1406eb66-2d7b-4ee7-9c6b-198b07f75491">Oxford CSAE Working Paper 2021:01</a></p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="pub-group">
+        <h3 class="group-title">Working papers</h3>
+        <ul class="pubs">
+          <li>
+            <h4 class="item-title"><a href="https://docs.iza.org/dp16507.pdf">Minimum wages and unemployment during economic shocks</a></h4>
+            <p class="venue">IZA Working Paper, 2023</p>
+            <p class="with">with <a href="https://www.iza.org/person/24118/joshua-d-merfeld">Joshua Merfeld</a> (KDI School &amp; IZA)</p>
+          </li>
+          <li>
+            <h4 class="item-title"><a href="https://drive.google.com/file/d/1IoKAUF6n3H2f0WeMTjRlC0XDhL8zFkVo/view">Agglomeration economies in a developing country: Evidence from geo-coded micro-panel data in South Africa</a></h4>
+            <p class="venue">Draft, 2020</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="pub-group">
+        <h3 class="group-title">Policy publications</h3>
+        <ul class="pubs">
+          <li>
+            <h4 class="item-title"><a href="https://aigi.ox.ac.uk/publications/financing-the-ai-triad-compute-data-and-algorithms/">Financing the AI triad: A framework for building capacity globally</a></h4>
+            <p class="venue">Oxford Martin School AIGI Working Paper, 2026</p>
+            <p class="with">with Sumaya Nur Adan (Oxford), Luise Eder (Oxford), Daniela Muhaj (Georgetown), Robert Trager (Oxford) &amp; Lucia Velasco (UN)</p>
+          </li>
+          <li>
+            <h4 class="item-title"><a href="https://drive.google.com/file/d/1WMa-Mw4GYgBMxFx6MYb5fMi-bw_DboBp/view">Decoding Cross-Border Payment Flows in Sub-Saharan Africa: A High-Frequency Analysis of Granular Platform Data</a></h4>
+            <p class="venue">G20 Conference Paper, 2025</p>
+            <p class="with">with Pedro Arnt (dLocal), Pardon Mujakachi (dLocal) and Samantha Torrance (Access Partnership)</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="pub-group">
+        <h3 class="group-title">Pre-PhD research</h3>
+        <ul class="pubs">
+          <li>
+            <h4 class="item-title"><a href="https://g2lm-lic.iza.org/publications/wp/wp39/">Modelling Labour Markets in Low Income Countries with Imperfect Data</a></h4>
+            <p class="venue">DFID/IZA GLM/LIC Working Paper, 2017</p>
+            <p class="with">with Haroon Bhorat (UCT), Morne Oosthuizen (UCT), Derek Yu (UWC) and Kezia Lilenstein (UCT)</p>
+          </li>
+          <li>
+            <h4 class="item-title"><a href="https://link.springer.com/article/10.1007/s12132-012-9152-2">Day labour and Xenophobia in South Africa: The need for mixed methods approaches in policy-oriented research</a></h4>
+            <p class="venue"><i>Urban Forum</i>, 2013</p>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= Experience ================= -->
+<section class="section" id="experience">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Previous experience</h2>
+    </div>
+    <div class="roles">
+      <div class="role-group">
+        <h3 class="group-title">AI governance research</h3>
+        <ul class="plain-list">
+          <li>Winter Fellow, <strong>Centre for the Governance of AI (GovAI)</strong>, 2025.</li>
+          <li><strong>Future Impact Group</strong> fellowships, 2024&ndash;2025, co-authoring with collaborators at DeepMind, the Cooperative AI Foundation, and the University of Oxford.</li>
+        </ul>
+      </div>
+      <div class="role-group">
+        <h3 class="group-title">Policy and economic advisory</h3>
+        <ul class="plain-list">
+          <li>Associate Director and Technical AI Lead, <strong>Access Partnership</strong>, 2024&ndash;2026 &ndash; advisory on AI risk, regulation and readiness for governments, international organisations and technology firms, including the design of a national AI adoption survey and tools to measure AI risk.</li>
+          <li>Consultant, <strong>McKinsey &amp; Company</strong>, 2022&ndash;2024 &ndash; strategy and policy advisory on technology, digital transformation, sustainability, and public policy economics for governments and investors, leading project teams.</li>
+          <li>Consultant, <strong>The World Bank</strong>, 2015&ndash;2016 and 2020 &ndash; economic analysis and infrastructure policy design in Bangladesh, Indonesia, and South Africa.</li>
+        </ul>
+      </div>
+      <div class="role-group">
+        <h3 class="group-title">Academic and applied economics</h3>
+        <ul class="plain-list">
+          <li>Senior (Postdoctoral) Research and Policy Associate, <strong>Blavatnik School of Government, University of Oxford</strong>, 2020&ndash;2021.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Education ================= -->
+<section class="section" id="education">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Education</h2>
+    </div>
+    <div>
+      <ul class="plain-list">
+        <li>PhD in economic geography from the <strong>London School of Economics &amp; Political Science</strong></li>
+        <li>MRes in public policy economics from the <strong>Paris School of Economics</strong></li>
+        <li>MSc in urban planning and development economics from <strong>Darmstadt University of Technology</strong></li>
+        <li>BSocSci in economics, politics, philosophy, and anthropology from the <strong>University of Cape Town</strong></li>
+      </ul>
+      <p class="note">My postgraduate degrees were fully funded through scholarships from the UK government, the French government, and the European Commission.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Press ================= -->
+<section class="section" id="press">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Recent press</h2>
+    </div>
+    <ul class="press">
+      <li>
+        <p class="item-title"><a href="https://restofworld.org/2026/ai-agent-inequality/">&lsquo;The Agentic Divide&rsquo;</a></p>
+        <p class="outlet">Rest of World</p>
+      </li>
+      <li>
+        <p class="item-title"><a href="https://leaddev.com/ai/your-interview-questions-assume-candidates-can-afford-claude-code-max">&lsquo;Your interview questions assume candidates can afford Claude Code Max&rsquo;</a></p>
+        <p class="outlet">Lead Dev</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-name">Matthew Sharp</p>
+    <ul>
+      <li><a href="mailto:matthew.sharp@oxfordmartin.ox.ac.uk">matthew.sharp@oxfordmartin.ox.ac.uk</a></li>
+      <li><a href="https://twitter.com/mattjsharp">X</a></li>
+      <li><a href="https://www.linkedin.com/in/matthew-sharp-27505527/">LinkedIn</a></li>
+      <li><a href="https://scholar.google.com/citations?user=NMXMgNUAAAAJ">Google Scholar</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
